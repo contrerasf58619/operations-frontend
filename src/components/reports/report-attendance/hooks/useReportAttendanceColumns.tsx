@@ -12,6 +12,11 @@ export const useReportAttendanceColumns = () => {
                 size: 80,
             },
             {
+                accessorKey: 'nombre',
+                header: 'Nombre',
+                size: 40,
+            },
+            {
                 accessorKey: 'fecha',
                 header: 'Fecha',
                 size: 80,
