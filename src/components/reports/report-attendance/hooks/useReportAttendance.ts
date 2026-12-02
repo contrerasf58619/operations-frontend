@@ -63,6 +63,7 @@ export const useReportAttendance = () => {
                 (item: any, index: number) => ({
                     id: index + 1,
                     roster_id: item.roster_id ?? item.agent_roster ?? '',
+                    nombre: item.nombre ?? '',
                     fecha: item.fecha ?? '',
                     asistencia: item.asistencia ?? item.attendance_type ?? '',
                     pase: item.pase ?? '',
@@ -88,6 +89,7 @@ export const useReportAttendance = () => {
         import('xlsx').then(XLSX => {
             const exportData = filteredData.map(row => ({
                 'Roster ID': row.roster_id,
+                Nombre: row.nombre,
                 Fecha: row.fecha ? dayjs(row.fecha).utc().locale('es').format('DD/MM/YYYY') : '',
                 Asistencia: row.asistencia || '',
                 Pase: row.pase || '',
