@@ -1,0 +1,157 @@
+[
+    {
+        "name": "Políticas Clasificación de la Información",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_Clasificacion_de_la_Informacion.pdf",
+        "description": "Guia completa de la clasificación de la información.",
+        "keywords": "Clasificacion, Informacion, Politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Politica de Continuidad del Negocio",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_de_continuidad_de_negocio.pdf",
+        "description": "Guía completa de la política de continuidad del negocio.",
+        "keywords": "Continuidad, Negocio, Politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política de Control de Accesos",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_de_Control_de_Accesos.pdf",
+        "description": "Guía completa de control de accesos.",
+        "keywords": "Control, Acceso, Politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política de Controles Criptográficos",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_de_Controles_Criptograficos.pdf",
+        "description": "Guía completa de controles criptográficos.",
+        "keywords": "Controles, Criptograficos, Politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política de Dispositivos Móviles y Teletrabajo (Allied)",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_de_Dispositivos_Moviles_y_Teletrabajo_Allied.pdf",
+        "description": "Guia completa de dispositivos móviles y teletrabajo (Allied).",
+        "keywords": "Dispositivos, Móviles, Teletrabajo, Allied, Politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política de Gestión de Vulnerabilidades",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_de_Gestion_Vulnerabilidades.pdf",
+        "description": "Guía completa de gestión de vulnerabilidades.",
+        "keywords": "Gestion, Vulnerabilidades, Politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política de Respaldos",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_de_Respaldos.pdf",
+        "description": "Guía completa de respaldos.",
+        "keywords": "Respaldos, Politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política de Seguridad de la Información",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_de_Seguridad_de_la_Informacion.pdf",
+        "description": "Guía completa de seguridad de la información.",
+        "keywords": "Seguridad, Información, Politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política de Seguridad de Operaciones",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_de_Seguridad_de_Operaciones.pdf",
+        "description": "Guía completa de seguridad de operaciones.",
+        "keywords": "Seguridad, Operaciones, Politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política de Seguridad de Recursos Humanos",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_de_seguridad_de_Recusos_Humanos.pdf",
+        "description": "Guía completa de seguridad de recursos humanos.",
+        "keywords": "Seguridad, Recursos Humanos, Politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política de Seguridad de Redes",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_de_Seguridad_de_Redes.pdf",
+        "description": "Guía completa de seguridad de redes.",
+        "keywords": "Seguridad, Redes, Politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política de Seguridad Física (Allied)",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_de_Seguridad_Fisica_Allied.pdf",
+        "description": "Guía completa de seguridad física.",
+        "keywords": "Seguridad, Física, Politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política de Uso Aceptable de Activos",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_de_Uso_Aceptable_de_Activos.pdf",
+        "description": "Guía completa de uso aceptable de activos.",
+        "keywords": "Uso, Activos, Politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política para la Gestión de Cambios",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_Gestion_Codigos_Maliciosos.pdf",
+        "description": "Guía completa de gestión de códigos maliciosos.",
+        "keywords": "traslados, internos, externos",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política para la Gestión de Cambios",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_Gestion_de_Cambios_V.4.1.2.pdf",
+        "description": "Guía completa de gestión de cambios.",
+        "keywords": "Gestion, Cambios, Politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política para la Gestión de Proyectos",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_Gestion_de_Proyectos_V.1.4.pdf",
+        "description": "Guia completa de gestión de proyectos",
+        "keywords": "gestión, proyectos, politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política para la Gestión de Incidentes",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_para_la_Gestion_de_Incidentes.pdf",
+        "description": "Guia completa de gestión de incidentes.",
+        "keywords": "gestión, incidentes, politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Política de Seguridad de Proveedores",
+        "path": "politicas/operations/POLITICAS_DE_SEGURIDAD/Politica_Seguridad_Proveedores.pdf",
+        "description": "Guia completa de seguridad de proveedores",
+        "keywords": "seguridad, proveedores, politicas",
+        "category": "Políticas de seguridad"
+    },
+    {
+        "name": "Plan de comunicación y concientización",
+        "path": "politicas/operations/PLANES/Plan_de_comunicacion_y_concientizacion.pdf",
+        "description": "Plan de comunicación y concientización de seguridad de la información",
+        "keywords": "comunicación, concientización, planes",
+        "category": "Planes"
+    },
+    {
+        "name": "Procedimiento de gestión de documentos",
+        "path": "politicas/operations/PROCEDIMIENTOS/Procedimiento_de_gestion_de_documentos.pdf",
+        "description": "Procedimiento de gestión de documentos",
+        "keywords": "gestión, documentos, procedimientos",
+        "category": "Procedimientos"
+    },
+    {
+        "name": "Procedimiento de gestión de cambios",
+        "path": "politicas/operations/PROCEDIMIENTOS/Procedimiento_Gestion_de_Cambios_V.4.2.pdf",
+        "description": "Procedimiento de gestión de cambios",
+        "keywords": "gestión, cambios, procedimientos",
+        "category": "Procedimientos"
+    },
+    {
+        "name": "Procedimiento de gestión de incidentes",
+        "path": "politicas/operations/PROCEDIMIENTOS/Procedimiento_para_la_Gestion_de_Incidentes_de_Seguridad.pdf",
+        "description": "Procedimiento para la gestión de incidentes de seguridad",
+        "keywords": "gestión, incidentes, procedimientos, seguridad",
+        "category": "Procedimientos"
+    }
+    
+]

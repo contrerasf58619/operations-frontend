@@ -1,17 +1,21 @@
 import React, { useEffect } from 'react'
-import { Manual } from '../interfaces/manual.interface'
 import { LuArrowLeft, LuCircleAlert, LuLoaderCircle, LuRefreshCw, LuX, LuZap } from 'react-icons/lu'
+import { DocumentItem } from '../interfaces/document.interface'
 import { useCachedPdf } from '../hooks/useCachedPdf'
 
 interface PdfViewerProps {
-    manual: Manual
+    document: DocumentItem
     onClose: () => void
+    documentLabel?: string
 }
 
-export const PdfViewer: React.FC<PdfViewerProps> = ({ manual, onClose }) => {
-    const { pdfUrl, loading, error, isCached, reload } = useCachedPdf(manual?.path)
+export const PdfViewer: React.FC<PdfViewerProps> = ({
+    document: doc,
+    onClose,
+    documentLabel = 'documento',
+}) => {
+    const { pdfUrl, loading, error, isCached, reload } = useCachedPdf(doc?.path)
 
-    // Prevent body scroll when modal is open
     useEffect(() => {
         document.body.style.overflow = 'hidden'
         return () => {
@@ -19,7 +23,6 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({ manual, onClose }) => {
         }
     }, [])
 
-    // Close on Escape key
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === 'Escape') onClose()
@@ -33,7 +36,6 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({ manual, onClose }) => {
             className='fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4'
             style={{ animation: 'pdfModalFadeIn 0.2s ease-out' }}
         >
-            {/* Backdrop */}
             <button
                 type='button'
                 aria-label='Cerrar visualizador'
@@ -41,17 +43,16 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({ manual, onClose }) => {
                 onClick={onClose}
             />
 
-            {/* Modal Content */}
             <div
                 className='relative z-10 bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col w-full h-full max-w-[98vw] max-h-[96vh]'
                 style={{
                     animation: 'pdfModalSlideUp 0.25s ease-out',
                 }}
             >
-                {/* Viewer Header */}
                 <div className='bg-gradient-to-r from-gray-900 to-gray-800 px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-4 shrink-0'>
                     <div className='flex items-center gap-3 sm:gap-4 min-w-0'>
                         <button
+                            type='button'
                             onClick={onClose}
                             className='flex items-center gap-2 text-gray-300 hover:text-white transition-colors text-sm font-medium cursor-pointer shrink-0'
                         >
@@ -62,7 +63,7 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({ manual, onClose }) => {
                         <div className='min-w-0'>
                             <div className='flex items-center gap-2 flex-wrap'>
                                 <h2 className='text-white font-bold text-sm sm:text-base truncate'>
-                                    {manual.name}
+                                    {doc.name}
                                 </h2>
                                 {isCached && !loading && (
                                     <span
@@ -75,23 +76,24 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({ manual, onClose }) => {
                                 )}
                             </div>
                             <span className='text-gray-400 text-xs block truncate'>
-                                {manual.category}
+                                {doc.category}
                             </span>
                         </div>
                     </div>
 
                     <div className='flex items-center gap-1 sm:gap-2 shrink-0'>
                         <button
+                            type='button'
                             onClick={onClose}
                             className='p-1.5 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-all cursor-pointer'
                             title='Cerrar'
+                            aria-label='Cerrar'
                         >
                             <LuX className='w-5 h-5' />
                         </button>
                     </div>
                 </div>
 
-                {/* Body Content */}
                 <div className='flex-1 bg-gray-100 relative overflow-hidden flex items-center justify-center'>
                     {loading && (
                         <div className='flex flex-col items-center justify-center gap-4 text-center p-6 animate-pulse'>
@@ -104,8 +106,8 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({ manual, onClose }) => {
                                 </h3>
                                 <p className='text-sm text-gray-500 mt-1 max-w-sm'>
                                     {isCached
-                                        ? 'Recuperando manual desde el almacenamiento local...'
-                                        : 'Descargando y preparando el manual para guardarlo en caché...'}
+                                        ? `Recuperando ${documentLabel} desde el almacenamiento local...`
+                                        : `Descargando y preparando ${documentLabel} para guardarlo en caché...`}
                                 </p>
                             </div>
                         </div>
@@ -117,10 +119,11 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({ manual, onClose }) => {
                                 <LuCircleAlert className='w-8 h-8' />
                             </div>
                             <h3 className='text-base font-semibold text-gray-800'>
-                                No se pudo cargar el manual
+                                No se pudo cargar el documento
                             </h3>
                             <p className='text-sm text-gray-500'>{error}</p>
                             <button
+                                type='button'
                                 onClick={reload}
                                 className='mt-2 inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm font-medium transition-all cursor-pointer shadow-sm'
                             >
@@ -133,14 +136,13 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({ manual, onClose }) => {
                     {!loading && !error && pdfUrl && (
                         <iframe
                             src={`${pdfUrl}#toolbar=0&navpanes=0&scrollbar=0`}
-                            title={manual.name}
+                            title={doc.name}
                             className='w-full h-full border-0'
                         />
                     )}
                 </div>
             </div>
 
-            {/* Animations */}
             <style>{`
                 @keyframes pdfModalFadeIn {
                     from { opacity: 0; }

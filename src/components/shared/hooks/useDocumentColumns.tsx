@@ -1,26 +1,29 @@
 import { useMemo } from 'react'
-import { Manual } from '../interfaces/manual.interface'
 import { ColumnDef } from '@tanstack/react-table'
 import { LuEye } from 'react-icons/lu'
+import { DocumentItem } from '../interfaces/document.interface'
 
-export const useManualesColumns = (onView: (manual: Manual) => void) => {
-    const columns = useMemo<ColumnDef<Manual>[]>(
+export const useDocumentColumns = <T extends DocumentItem>(
+    onView: (document: T) => void,
+    extraColumns: ColumnDef<T>[] = [],
+) => {
+    const columns = useMemo<ColumnDef<T>[]>(
         () => [
             {
                 accessorKey: 'name',
                 header: 'Documento',
                 size: 280,
                 cell: ({ row }) => {
-                    const manual = row.original
+                    const document = row.original
                     return (
                         <div className='flex items-center gap-3 py-1'>
                             <div className='min-w-0'>
                                 <button
                                     type='button'
                                     className='font-semibold text-gray-900 text-sm leading-tight hover:text-blue-600 transition-colors cursor-pointer text-left'
-                                    onClick={() => onView(manual)}
+                                    onClick={() => onView(document)}
                                 >
-                                    {manual.name}
+                                    {document.name}
                                 </button>
                             </div>
                         </div>
@@ -86,16 +89,19 @@ export const useManualesColumns = (onView: (manual: Manual) => void) => {
                     )
                 },
             },
+            ...extraColumns,
             {
                 id: 'actions',
                 header: 'Acción',
                 size: 40,
                 cell: ({ row }) => {
-                    const manual = row.original
+                    const document = row.original
                     return (
                         <button
-                            onClick={() => onView(manual)}
+                            type='button'
+                            onClick={() => onView(document)}
                             className='inline-flex items-center justify-center gap-1.5 px-2 py-1 bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white rounded-lg transition-all duration-200 text-xs font-semibold cursor-pointer shadow-xs'
+                            aria-label={`Ver ${document.name}`}
                         >
                             <LuEye className='w-4 h-4' />
                         </button>
@@ -103,7 +109,7 @@ export const useManualesColumns = (onView: (manual: Manual) => void) => {
                 },
             },
         ],
-        [onView],
+        [onView, extraColumns],
     )
 
     return {

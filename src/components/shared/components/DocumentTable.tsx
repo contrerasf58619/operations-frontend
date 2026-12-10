@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import {
+    ColumnDef,
     flexRender,
     getCoreRowModel,
     getFilteredRowModel,
@@ -8,33 +9,52 @@ import {
     SortingState,
     useReactTable,
 } from '@tanstack/react-table'
-import { Manual } from '../interfaces/manual.interface'
-import { LuSearch, LuX } from 'react-icons/lu'
-import { useManualesColumns } from '../hooks/useManualesColumns'
+import { LuCircleAlert, LuLoaderCircle, LuRefreshCw, LuSearch, LuX } from 'react-icons/lu'
+import { DocumentItem } from '../interfaces/document.interface'
+import { useDocumentColumns } from '../hooks/useDocumentColumns'
 
-interface ManualesTableProps {
-    data: Manual[]
-    onView: (manual: Manual) => void
+interface DocumentTableProps<T extends DocumentItem> {
+    data: T[]
+    onView: (document: T) => void
+    title: string
+    subtitle: string
+    emptyTitle?: string
+    emptyDescription?: string
+    searchPlaceholder?: string
+    extraColumns?: ColumnDef<T>[]
+    loading?: boolean
+    error?: string | null
+    onRetry?: () => void
 }
 
-export const ManualesTable: React.FC<ManualesTableProps> = ({ data, onView }) => {
+export function DocumentTable<T extends DocumentItem>({
+    data,
+    onView,
+    title,
+    subtitle,
+    emptyTitle = 'No se encontraron documentos',
+    emptyDescription = 'Intenta con otros términos de búsqueda o selecciona otra categoría',
+    searchPlaceholder = 'Buscar por nombre, descripción o palabras clave...',
+    extraColumns,
+    loading = false,
+    error = null,
+    onRetry,
+}: DocumentTableProps<T>) {
     const [sorting, setSorting] = useState<SortingState>([])
     const [globalFilter, setGlobalFilter] = useState('')
     const [selectedCategory, setSelectedCategory] = useState<string>('Todas')
 
-    // Extract unique categories
     const categories = useMemo(() => {
-        const cats = Array.from(new Set(data.map(m => m.category)))
+        const cats = Array.from(new Set(data.map(item => item.category)))
         return ['Todas', ...cats.sort()]
     }, [data])
 
-    // Filter by selected category before passing to table
     const filteredData = useMemo(() => {
         if (selectedCategory === 'Todas') return data
-        return data.filter(manual => manual.category === selectedCategory)
+        return data.filter(item => item.category === selectedCategory)
     }, [data, selectedCategory])
 
-    const { columns } = useManualesColumns(onView)
+    const { columns } = useDocumentColumns(onView, extraColumns)
 
     const table = useReactTable({
         data: filteredData,
@@ -54,19 +74,97 @@ export const ManualesTable: React.FC<ManualesTableProps> = ({ data, onView }) =>
         },
     })
 
+    const renderBodyContent = () => {
+        if (loading) {
+            return (
+                <tr>
+                    <td colSpan={columns.length} className='px-6 py-14 text-center text-sm text-gray-500'>
+                        <div className='flex flex-col items-center gap-3'>
+                            <LuLoaderCircle className='w-8 h-8 text-blue-600 animate-spin' />
+                            <p className='font-medium text-gray-600'>Cargando información...</p>
+                        </div>
+                    </td>
+                </tr>
+            )
+        }
+
+        if (error) {
+            return (
+                <tr>
+                    <td colSpan={columns.length} className='px-6 py-14 text-center text-sm text-gray-500'>
+                        <div className='flex flex-col items-center gap-3 max-w-md mx-auto'>
+                            <div className='p-2.5 bg-red-100 text-red-600 rounded-full'>
+                                <LuCircleAlert className='w-6 h-6' />
+                            </div>
+                            <p className='font-semibold text-gray-700'>Error al cargar los datos</p>
+                            <p className='text-gray-500 text-xs'>{error}</p>
+                            {onRetry && (
+                                <button
+                                    type='button'
+                                    onClick={onRetry}
+                                    className='mt-1 inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-xs font-medium transition-colors cursor-pointer'
+                                >
+                                    <LuRefreshCw className='w-3.5 h-3.5' />
+                                    Reintentar
+                                </button>
+                            )}
+                        </div>
+                    </td>
+                </tr>
+            )
+        }
+
+        if (table.getRowModel().rows.length > 0) {
+            return table.getRowModel().rows.map(row => (
+                <tr
+                    key={row.id}
+                    className='hover:bg-blue-50/40 transition-colors border-b border-gray-100'
+                >
+                    {row.getVisibleCells().map(cell => (
+                        <td
+                            key={cell.id}
+                            className='px-4 py-3 text-sm text-gray-700 border border-gray-100 align-middle'
+                        >
+                            {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </td>
+                    ))}
+                </tr>
+            ))
+        }
+
+        return (
+            <tr>
+                <td colSpan={columns.length} className='px-6 py-14 text-center text-sm text-gray-500'>
+                    <div className='flex flex-col items-center gap-2'>
+                        <LuSearch className='w-8 h-8 text-gray-300' />
+                        <p className='font-semibold text-gray-600'>{emptyTitle}</p>
+                        <p className='text-gray-400 text-xs'>{emptyDescription}</p>
+                        {(globalFilter || selectedCategory !== 'Todas') && (
+                            <button
+                                type='button'
+                                onClick={() => {
+                                    setGlobalFilter('')
+                                    setSelectedCategory('Todas')
+                                }}
+                                className='mt-2 px-3 py-1.5 bg-blue-50 text-blue-700 rounded-lg hover:bg-blue-100 transition-colors text-xs font-medium cursor-pointer'
+                            >
+                                Limpiar filtros
+                            </button>
+                        )}
+                    </div>
+                </td>
+            </tr>
+        )
+    }
+
     return (
         <div className='bg-white'>
-            {/* Search and Category Filter Bar */}
             <div className='flex flex-col md:flex-row gap-4 items-stretch md:items-end justify-between'>
-                {/* Header */}
                 <div>
-                    <h1 className='text-3xl font-bold text-gray-900'>Manuales</h1>
-                    <p className='text-gray-500 text-sm mt-1'>
-                        Consulta y visualiza los manuales de procedimientos operativos
-                    </p>
+                    <h1 className='text-3xl font-bold text-gray-900'>{title}</h1>
+                    <p className='text-gray-500 text-sm mt-1'>{subtitle}</p>
                 </div>
 
-                {/* Search Input */}
                 <div className='relative flex-1 max-w-md'>
                     <div className='absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none'>
                         <LuSearch className='w-4 h-4 text-gray-400' />
@@ -75,12 +173,14 @@ export const ManualesTable: React.FC<ManualesTableProps> = ({ data, onView }) =>
                         type='text'
                         value={globalFilter ?? ''}
                         onChange={e => setGlobalFilter(e.target.value)}
-                        placeholder='Buscar por nombre, descripción o palabras clave...'
+                        placeholder={searchPlaceholder}
                         className='w-full pl-10 pr-10 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all'
                     />
                     {globalFilter && (
                         <button
+                            type='button'
                             onClick={() => setGlobalFilter('')}
+                            aria-label='Limpiar búsqueda'
                             className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer'
                         >
                             <LuX className='w-4 h-4' />
@@ -89,11 +189,11 @@ export const ManualesTable: React.FC<ManualesTableProps> = ({ data, onView }) =>
                 </div>
             </div>
 
-            {/* Category Pills & Count */}
             <div className='py-4 flex items-center gap-2 flex-wrap'>
                 <div className='flex items-center gap-1.5 flex-wrap'>
                     {categories.map(category => (
                         <button
+                            type='button'
                             key={category}
                             onClick={() => setSelectedCategory(category)}
                             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 cursor-pointer whitespace-nowrap ${
@@ -117,7 +217,6 @@ export const ManualesTable: React.FC<ManualesTableProps> = ({ data, onView }) =>
                 </div>
             </div>
 
-            {/* Table */}
             <div className='overflow-x-auto'>
                 <table className='w-full border-collapse'>
                     <thead>
@@ -150,65 +249,15 @@ export const ManualesTable: React.FC<ManualesTableProps> = ({ data, onView }) =>
                             </tr>
                         ))}
                     </thead>
-                    <tbody className='divide-y divide-gray-100'>
-                        {table.getRowModel().rows.length > 0 ? (
-                            table.getRowModel().rows.map(row => (
-                                <tr
-                                    key={row.id}
-                                    className='hover:bg-blue-50/40 transition-colors border-b border-gray-100'
-                                >
-                                    {row.getVisibleCells().map(cell => (
-                                        <td
-                                            key={cell.id}
-                                            className='px-4 py-3 text-sm text-gray-700 border border-gray-100 align-middle'
-                                        >
-                                            {flexRender(
-                                                cell.column.columnDef.cell,
-                                                cell.getContext(),
-                                            )}
-                                        </td>
-                                    ))}
-                                </tr>
-                            ))
-                        ) : (
-                            <tr>
-                                <td
-                                    colSpan={columns.length}
-                                    className='px-6 py-14 text-center text-sm text-gray-500'
-                                >
-                                    <div className='flex flex-col items-center gap-2'>
-                                        <LuSearch className='w-8 h-8 text-gray-300' />
-                                        <p className='font-semibold text-gray-600'>
-                                            No se encontraron manuales
-                                        </p>
-                                        <p className='text-gray-400 text-xs'>
-                                            Intenta con otros términos de búsqueda o selecciona otra
-                                            categoría
-                                        </p>
-                                        {(globalFilter || selectedCategory !== 'Todas') && (
-                                            <button
-                                                onClick={() => {
-                                                    setGlobalFilter('')
-                                                    setSelectedCategory('Todas')
-                                                }}
-                                                className='mt-2 px-3 py-1.5 bg-blue-50 text-blue-700 rounded-lg hover:bg-blue-100 transition-colors text-xs font-medium cursor-pointer'
-                                            >
-                                                Limpiar filtros
-                                            </button>
-                                        )}
-                                    </div>
-                                </td>
-                            </tr>
-                        )}
-                    </tbody>
+                    <tbody className='divide-y divide-gray-100'>{renderBodyContent()}</tbody>
                 </table>
             </div>
 
-            {/* Pagination Controls */}
-            {table.getFilteredRowModel().rows.length > 0 && (
+            {!loading && !error && table.getFilteredRowModel().rows.length > 0 && (
                 <div className='flex items-center justify-between px-4 py-3 border-t border-gray-100 bg-white'>
                     <div className='flex flex-1 justify-between sm:hidden'>
                         <button
+                            type='button'
                             onClick={() => table.previousPage()}
                             disabled={!table.getCanPreviousPage()}
                             className='px-3 py-1 border border-gray-200 rounded text-sm disabled:opacity-50'
@@ -216,6 +265,7 @@ export const ManualesTable: React.FC<ManualesTableProps> = ({ data, onView }) =>
                             Anterior
                         </button>
                         <button
+                            type='button'
                             onClick={() => table.nextPage()}
                             disabled={!table.getCanNextPage()}
                             className='px-3 py-1 border border-gray-200 rounded text-sm disabled:opacity-50'
@@ -256,10 +306,12 @@ export const ManualesTable: React.FC<ManualesTableProps> = ({ data, onView }) =>
 
                         <div className='flex items-center gap-1.5'>
                             <button
+                                type='button'
                                 onClick={() => table.setPageIndex(0)}
                                 disabled={!table.getCanPreviousPage()}
                                 className='p-1.5 rounded text-gray-400 hover:text-gray-700 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors cursor-pointer'
                                 title='Primera página'
+                                aria-label='Primera página'
                             >
                                 <svg
                                     className='w-4 h-4'
@@ -276,10 +328,12 @@ export const ManualesTable: React.FC<ManualesTableProps> = ({ data, onView }) =>
                                 </svg>
                             </button>
                             <button
+                                type='button'
                                 onClick={() => table.previousPage()}
                                 disabled={!table.getCanPreviousPage()}
                                 className='p-1.5 rounded text-gray-400 hover:text-gray-700 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors cursor-pointer'
                                 title='Página anterior'
+                                aria-label='Página anterior'
                             >
                                 <svg
                                     className='w-4 h-4'
@@ -296,10 +350,12 @@ export const ManualesTable: React.FC<ManualesTableProps> = ({ data, onView }) =>
                                 </svg>
                             </button>
                             <button
+                                type='button'
                                 onClick={() => table.nextPage()}
                                 disabled={!table.getCanNextPage()}
                                 className='p-1.5 rounded text-gray-400 hover:text-gray-700 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors cursor-pointer'
                                 title='Página siguiente'
+                                aria-label='Página siguiente'
                             >
                                 <svg
                                     className='w-4 h-4'
@@ -316,10 +372,12 @@ export const ManualesTable: React.FC<ManualesTableProps> = ({ data, onView }) =>
                                 </svg>
                             </button>
                             <button
+                                type='button'
                                 onClick={() => table.setPageIndex(table.getPageCount() - 1)}
                                 disabled={!table.getCanNextPage()}
                                 className='p-1.5 rounded text-gray-400 hover:text-gray-700 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent transition-colors cursor-pointer'
                                 title='Última página'
+                                aria-label='Última página'
                             >
                                 <svg
                                     className='w-4 h-4'
