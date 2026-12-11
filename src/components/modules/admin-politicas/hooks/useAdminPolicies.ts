@@ -19,11 +19,7 @@ interface UseAdminPoliciesReturn {
         id: number,
         payload: UpdatePolicyMetadataPayload,
     ) => Promise<Policy | null>
-    uploadPolicyVersion: (
-        id: number,
-        file: File,
-        manualVersion: string,
-    ) => Promise<Policy | null>
+    uploadPolicyVersion: (id: number, file: File, manualVersion: string) => Promise<Policy | null>
     deletePolicy: (id: number) => Promise<boolean>
     deletePolicyVersion: (
         id: number,

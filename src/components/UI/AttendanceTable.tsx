@@ -76,62 +76,62 @@ export const AttendanceTable: FC<AttendanceTableProps> = ({
                                     </tr>
                                 ) : (
                                     attendancesByUser.map(user => (
-                                    <tr
-                                        key={user.agent_roster}
-                                        className='border-b border-gray-200 hover:bg-blue-50 transition-colors'
-                                    >
-                                        <td className='px-2 py-3 font-semibold text-gray-900 sticky left-0 bg-white z-10 border-r border-gray-300'>
-                                            {user.name}
-                                        </td>
-                                        {dates.map(date => {
-                                            const dateStr = date.format('YYYY-MM-DD')
-                                            const attendanceRecord = user.fechas.find(
-                                                f => f.fecha.substring(0, 10) == dateStr,
-                                            )
-                                            return (
-                                                <td
-                                                    key={`${user.agent_roster}-${dateStr}`}
-                                                    className='px-1 py-3 text-center border-l border-gray-300'
-                                                >
-                                                    <select
-                                                        disabled={!attendanceRecord}
-                                                        title={
-                                                            attendanceRecord?.attendance_type
-                                                                ? attendanceRecord?.attendance_type
-                                                                : attendanceRecord?.weekend
-                                                                  ? 'ddd'
-                                                                  : 'x'
-                                                        }
-                                                        value={
-                                                            attendanceRecord?.attendance_type
-                                                                ? attendanceRecord?.attendance_type
-                                                                : attendanceRecord?.weekend
-                                                                  ? 'ddd'
-                                                                  : 'x'
-                                                        }
-                                                        onChange={e =>
-                                                            handleAttendanceChange(
-                                                                user.agent_roster,
-                                                                dateStr,
-                                                                e.target.value,
-                                                            )
-                                                        }
-                                                        className='w-full px-1 py-1 rounded font-medium text-xs transition-all bg-white text-gray-900 border border-gray-300 hover:bg-gray-50 disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed'
+                                        <tr
+                                            key={user.agent_roster}
+                                            className='border-b border-gray-200 hover:bg-blue-50 transition-colors'
+                                        >
+                                            <td className='px-2 py-3 font-semibold text-gray-900 sticky left-0 bg-white z-10 border-r border-gray-300'>
+                                                {user.name}
+                                            </td>
+                                            {dates.map(date => {
+                                                const dateStr = date.format('YYYY-MM-DD')
+                                                const attendanceRecord = user.fechas.find(
+                                                    f => f.fecha.substring(0, 10) == dateStr,
+                                                )
+                                                return (
+                                                    <td
+                                                        key={`${user.agent_roster}-${dateStr}`}
+                                                        className='px-1 py-3 text-center border-l border-gray-300'
                                                     >
-                                                        <option value=''>-</option>
-                                                        {attendanceStatuses.map(status => (
-                                                            <option
-                                                                key={status.attendance_name}
-                                                                value={status.short_name}
-                                                            >
-                                                                {status.display.toUpperCase()}
-                                                            </option>
-                                                        ))}
-                                                    </select>
-                                                </td>
-                                            )
-                                        })}
-                                    </tr>
+                                                        <select
+                                                            disabled={!attendanceRecord}
+                                                            title={
+                                                                attendanceRecord?.attendance_type
+                                                                    ? attendanceRecord?.attendance_type
+                                                                    : attendanceRecord?.weekend
+                                                                      ? 'ddd'
+                                                                      : 'x'
+                                                            }
+                                                            value={
+                                                                attendanceRecord?.attendance_type
+                                                                    ? attendanceRecord?.attendance_type
+                                                                    : attendanceRecord?.weekend
+                                                                      ? 'ddd'
+                                                                      : 'x'
+                                                            }
+                                                            onChange={e =>
+                                                                handleAttendanceChange(
+                                                                    user.agent_roster,
+                                                                    dateStr,
+                                                                    e.target.value,
+                                                                )
+                                                            }
+                                                            className='w-full px-1 py-1 rounded font-medium text-xs transition-all bg-white text-gray-900 border border-gray-300 hover:bg-gray-50 disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed'
+                                                        >
+                                                            <option value=''>-</option>
+                                                            {attendanceStatuses.map(status => (
+                                                                <option
+                                                                    key={status.attendance_name}
+                                                                    value={status.short_name}
+                                                                >
+                                                                    {status.display.toUpperCase()}
+                                                                </option>
+                                                            ))}
+                                                        </select>
+                                                    </td>
+                                                )
+                                            })}
+                                        </tr>
                                     ))
                                 )}
                             </tbody>

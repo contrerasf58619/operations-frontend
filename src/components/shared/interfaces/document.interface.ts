@@ -4,5 +4,5 @@ export interface DocumentItem {
     description: string
     keywords: string
     category: string
-    manual_version: string
+    manual_version?: string
 }

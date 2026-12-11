@@ -31,11 +31,7 @@ interface PolicyVersionsModalProps {
     initialPolicy: Policy
     onClose: () => void
     onFetchDetail: (id: number) => Promise<Policy | null>
-    onUploadVersion: (
-        id: number,
-        file: File,
-        manualVersion: string,
-    ) => Promise<Policy | null>
+    onUploadVersion: (id: number, file: File, manualVersion: string) => Promise<Policy | null>
     onDeleteVersion: (
         id: number,
         version: number,
@@ -154,11 +150,7 @@ export const PolicyVersionsModal: React.FC<PolicyVersionsModalProps> = ({
 
         setUploading(true)
         try {
-            const updated = await onUploadVersion(
-                policy.id,
-                newVersionFile,
-                trimmedManualVersion,
-            )
+            const updated = await onUploadVersion(policy.id, newVersionFile, trimmedManualVersion)
             if (updated) {
                 setNewVersionFile(null)
                 setManualVersion('')
@@ -309,9 +301,7 @@ export const PolicyVersionsModal: React.FC<PolicyVersionsModalProps> = ({
                                     <h3 className='text-sm font-bold text-gray-900 flex items-center gap-2'>
                                         <LuUpload className='w-4 h-4 text-blue-600' />
                                         Subir nueva versión
-                                        {trimmedManualVersion
-                                            ? ` (${trimmedManualVersion})`
-                                            : ''}
+                                        {trimmedManualVersion ? ` (${trimmedManualVersion})` : ''}
                                     </h3>
                                     <p className='text-xs text-gray-500 mt-0.5'>
                                         Adjunta un archivo PDF (máximo {MAX_PDF_SIZE_MB} MB) para
@@ -428,9 +418,7 @@ export const PolicyVersionsModal: React.FC<PolicyVersionsModalProps> = ({
                                         <p className='text-xs text-red-600'>{fileError}</p>
                                     )}
                                     {manualVersionError && (
-                                        <p className='text-xs text-red-600'>
-                                            {manualVersionError}
-                                        </p>
+                                        <p className='text-xs text-red-600'>{manualVersionError}</p>
                                     )}
                                 </div>
                             )}
@@ -476,11 +464,13 @@ export const PolicyVersionsModal: React.FC<PolicyVersionsModalProps> = ({
                                                                 {fileName}
                                                             </p>
                                                             {ver.manual_version && (
-                                                                <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold  ${
-                                                            isLatest
-                                                                ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                                                                : 'bg-blue-50 text-blue-700 border border-blue-200'
-                                                        }`}>
+                                                                <span
+                                                                    className={`px-2 py-0.5 rounded-full text-[11px] font-semibold  ${
+                                                                        isLatest
+                                                                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                                                                            : 'bg-blue-50 text-blue-700 border border-blue-200'
+                                                                    }`}
+                                                                >
                                                                     {ver.manual_version}
                                                                 </span>
                                                             )}

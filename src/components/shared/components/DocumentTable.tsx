@@ -78,7 +78,10 @@ export function DocumentTable<T extends DocumentItem>({
         if (loading) {
             return (
                 <tr>
-                    <td colSpan={columns.length} className='px-6 py-14 text-center text-sm text-gray-500'>
+                    <td
+                        colSpan={columns.length}
+                        className='px-6 py-14 text-center text-sm text-gray-500'
+                    >
                         <div className='flex flex-col items-center gap-3'>
                             <LuLoaderCircle className='w-8 h-8 text-blue-600 animate-spin' />
                             <p className='font-medium text-gray-600'>Cargando información...</p>
@@ -91,7 +94,10 @@ export function DocumentTable<T extends DocumentItem>({
         if (error) {
             return (
                 <tr>
-                    <td colSpan={columns.length} className='px-6 py-14 text-center text-sm text-gray-500'>
+                    <td
+                        colSpan={columns.length}
+                        className='px-6 py-14 text-center text-sm text-gray-500'
+                    >
                         <div className='flex flex-col items-center gap-3 max-w-md mx-auto'>
                             <div className='p-2.5 bg-red-100 text-red-600 rounded-full'>
                                 <LuCircleAlert className='w-6 h-6' />
@@ -134,7 +140,10 @@ export function DocumentTable<T extends DocumentItem>({
 
         return (
             <tr>
-                <td colSpan={columns.length} className='px-6 py-14 text-center text-sm text-gray-500'>
+                <td
+                    colSpan={columns.length}
+                    className='px-6 py-14 text-center text-sm text-gray-500'
+                >
                     <div className='flex flex-col items-center gap-2'>
                         <LuSearch className='w-8 h-8 text-gray-300' />
                         <p className='font-semibold text-gray-600'>{emptyTitle}</p>
