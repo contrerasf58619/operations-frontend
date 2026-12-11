@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { rrhhApi } from '@/api/rrhh.api'
+import { policiesApi } from '@/api/policies.api'
 import { Politica } from '../interfaces/politica.interface'
-import politicasMock from '../data/politicas.mock.json'
-
-const USE_MOCK_DATA = true
 
 interface UsePoliticasReturn {
     politicas: Politica[]
@@ -22,19 +19,25 @@ export const usePoliticas = (): UsePoliticasReturn => {
         setError(null)
 
         try {
-            if (USE_MOCK_DATA) {
-                setPoliticas(politicasMock as Politica[])
-                return
-            }
-
-            const response = await rrhhApi.getPoliticas()
+            const response = await policiesApi.getPolicies()
             const items = response?.data?.data
 
             if (!Array.isArray(items)) {
                 throw new Error('Formato de respuesta inválido al obtener las políticas.')
             }
 
-            setPoliticas(items)
+            const itemsMap = items.map(item => {
+                return {
+                    name: item.name,
+                    path: item.paths[item.paths.length - 1].path,
+                    manual_version: item.paths[item.paths.length - 1].manual_version,
+                    description: item.description,
+                    keywords: item.keywords,
+                    category: item.category,
+                } as Politica
+            })
+
+            setPoliticas(itemsMap)
         } catch (err: unknown) {
             console.error('Error al obtener las políticas:', err)
             const message =

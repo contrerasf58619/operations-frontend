@@ -15,17 +15,24 @@ export const useDocumentColumns = <T extends DocumentItem>(
                 size: 280,
                 cell: ({ row }) => {
                     const document = row.original
+                    const latest = document.manual_version
                     return (
-                        <div className='flex items-center gap-3 py-1'>
-                            <div className='min-w-0'>
-                                <button
-                                    type='button'
-                                    className='font-semibold text-gray-900 text-sm leading-tight hover:text-blue-600 transition-colors cursor-pointer text-left'
-                                    onClick={() => onView(document)}
+                        <div className='flex items-center gap-2 py-1'>
+                            <button
+                                type='button'
+                                className='font-semibold text-gray-900 text-sm leading-tight hover:text-blue-600 transition-colors cursor-pointer text-left'
+                                onClick={() => onView(document)}
+                            >
+                                {document.name}
+                            </button>
+                            {latest && (
+                                <span
+                                    className='px-1.5 py-0.5 rounded text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0'
+                                    title={`Secuencia v${latest}`}
                                 >
-                                    {document.name}
-                                </button>
-                            </div>
+                                    {latest}
+                                </span>
+                            )}
                         </div>
                     )
                 },
