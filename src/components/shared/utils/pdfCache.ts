@@ -1,4 +1,4 @@
-const DB_NAME = 'operations_manuales_cache'
+const DB_NAME = 'operations_documents_cache'
 const DB_VERSION = 1
 const STORE_NAME = 'pdf_documents'
 
@@ -23,9 +23,6 @@ function openDB(): Promise<IDBDatabase> {
 }
 
 export const pdfCache = {
-    /**
-     * Obtiene el Blob del PDF guardado en IndexedDB.
-     */
     async get(key: string): Promise<Blob | null> {
         if (typeof window === 'undefined' || !window.indexedDB) return null
         try {
@@ -57,9 +54,6 @@ export const pdfCache = {
         }
     },
 
-    /**
-     * Guarda el Blob del PDF en IndexedDB de forma persistente.
-     */
     async set(key: string, blob: Blob): Promise<void> {
         if (typeof window === 'undefined' || !window.indexedDB) return
         try {
@@ -80,9 +74,6 @@ export const pdfCache = {
         }
     },
 
-    /**
-     * Elimina un manual específico de la base de datos local.
-     */
     async delete(key: string): Promise<boolean> {
         if (typeof window === 'undefined' || !window.indexedDB) return false
         try {
@@ -101,9 +92,6 @@ export const pdfCache = {
         }
     },
 
-    /**
-     * Limpia todos los manuales de la base de datos local.
-     */
     async clearAll(): Promise<void> {
         if (typeof window === 'undefined' || !window.indexedDB) return
         try {
