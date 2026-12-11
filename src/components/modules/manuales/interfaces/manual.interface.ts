@@ -1,7 +1,3 @@
-export interface Manual {
-    name: string
-    path: string
-    description: string
-    keywords: string
-    category: string
-}
+import { DocumentItem } from '@/components/shared/interfaces/document.interface'
+
+export type Manual = DocumentItem
