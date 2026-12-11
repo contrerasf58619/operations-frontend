@@ -28,8 +28,6 @@ export const AttendanceTable: FC<AttendanceTableProps> = ({
     handleAttendanceChange,
     handleSaveAll,
 }) => {
-    if (users.length === 0) return null
-
     return (
         <>
             {loadingUsers && <Loading />}
@@ -67,83 +65,96 @@ export const AttendanceTable: FC<AttendanceTableProps> = ({
                                 </tr>
                             </thead>
                             <tbody>
-                                {attendancesByUser.map(user => (
-                                    <tr
-                                        key={user.agent_roster}
-                                        className='border-b border-gray-200 hover:bg-blue-50 transition-colors'
-                                    >
-                                        <td className='px-2 py-3 font-semibold text-gray-900 sticky left-0 bg-white z-10 border-r border-gray-300'>
-                                            {user.name}
+                                {users.length === 0 ? (
+                                    <tr>
+                                        <td
+                                            colSpan={dates.length + 1}
+                                            className='px-4 py-8 text-center text-gray-500 font-medium'
+                                        >
+                                            No se han encontrado usuarios para el líder seleccionado
                                         </td>
-                                        {dates.map(date => {
-                                            const dateStr = date.format('YYYY-MM-DD')
-                                            const attendanceRecord = user.fechas.find(
-                                                f => f.fecha.substring(0, 10) == dateStr,
-                                            )
-                                            return (
-                                                <td
-                                                    key={`${user.agent_roster}-${dateStr}`}
-                                                    className='px-1 py-3 text-center border-l border-gray-300'
-                                                >
-                                                    <select
-                                                        disabled={!attendanceRecord}
-                                                        title={
-                                                            attendanceRecord?.attendance_type
-                                                                ? attendanceRecord?.attendance_type
-                                                                : attendanceRecord?.weekend
-                                                                  ? 'ddd'
-                                                                  : 'x'
-                                                        }
-                                                        value={
-                                                            attendanceRecord?.attendance_type
-                                                                ? attendanceRecord?.attendance_type
-                                                                : attendanceRecord?.weekend
-                                                                  ? 'ddd'
-                                                                  : 'x'
-                                                        }
-                                                        onChange={e =>
-                                                            handleAttendanceChange(
-                                                                user.agent_roster,
-                                                                dateStr,
-                                                                e.target.value,
-                                                            )
-                                                        }
-                                                        className='w-full px-1 py-1 rounded font-medium text-xs transition-all bg-white text-gray-900 border border-gray-300 hover:bg-gray-50 disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed'
-                                                    >
-                                                        <option value=''>-</option>
-                                                        {attendanceStatuses.map(status => (
-                                                            <option
-                                                                key={status.attendance_name}
-                                                                value={status.short_name}
-                                                            >
-                                                                {status.display.toUpperCase()}
-                                                            </option>
-                                                        ))}
-                                                    </select>
-                                                </td>
-                                            )
-                                        })}
                                     </tr>
-                                ))}
+                                ) : (
+                                    attendancesByUser.map(user => (
+                                        <tr
+                                            key={user.agent_roster}
+                                            className='border-b border-gray-200 hover:bg-blue-50 transition-colors'
+                                        >
+                                            <td className='px-2 py-3 font-semibold text-gray-900 sticky left-0 bg-white z-10 border-r border-gray-300'>
+                                                {user.name}
+                                            </td>
+                                            {dates.map(date => {
+                                                const dateStr = date.format('YYYY-MM-DD')
+                                                const attendanceRecord = user.fechas.find(
+                                                    f => f.fecha.substring(0, 10) == dateStr,
+                                                )
+                                                return (
+                                                    <td
+                                                        key={`${user.agent_roster}-${dateStr}`}
+                                                        className='px-1 py-3 text-center border-l border-gray-300'
+                                                    >
+                                                        <select
+                                                            disabled={!attendanceRecord}
+                                                            title={
+                                                                attendanceRecord?.attendance_type
+                                                                    ? attendanceRecord?.attendance_type
+                                                                    : attendanceRecord?.weekend
+                                                                      ? 'ddd'
+                                                                      : 'x'
+                                                            }
+                                                            value={
+                                                                attendanceRecord?.attendance_type
+                                                                    ? attendanceRecord?.attendance_type
+                                                                    : attendanceRecord?.weekend
+                                                                      ? 'ddd'
+                                                                      : 'x'
+                                                            }
+                                                            onChange={e =>
+                                                                handleAttendanceChange(
+                                                                    user.agent_roster,
+                                                                    dateStr,
+                                                                    e.target.value,
+                                                                )
+                                                            }
+                                                            className='w-full px-1 py-1 rounded font-medium text-xs transition-all bg-white text-gray-900 border border-gray-300 hover:bg-gray-50 disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed'
+                                                        >
+                                                            <option value=''>-</option>
+                                                            {attendanceStatuses.map(status => (
+                                                                <option
+                                                                    key={status.attendance_name}
+                                                                    value={status.short_name}
+                                                                >
+                                                                    {status.display.toUpperCase()}
+                                                                </option>
+                                                            ))}
+                                                        </select>
+                                                    </td>
+                                                )
+                                            })}
+                                        </tr>
+                                    ))
+                                )}
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                <div className='flex justify-end gap-3 mt-6'>
-                    <button
-                        onClick={handleSaveAll}
-                        disabled={saving}
-                        className='px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium flex items-center gap-2'
-                    >
-                        {saving && (
-                            <div className='inline-block animate-spin'>
-                                <div className='h-4 w-4 border-2 border-white border-t-transparent rounded-full'></div>
-                            </div>
-                        )}
-                        Guardar
-                    </button>
-                </div>
+                {users.length > 0 && (
+                    <div className='flex justify-end gap-3 mt-6'>
+                        <button
+                            onClick={handleSaveAll}
+                            disabled={saving}
+                            className='px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium flex items-center gap-2'
+                        >
+                            {saving && (
+                                <div className='inline-block animate-spin'>
+                                    <div className='h-4 w-4 border-2 border-white border-t-transparent rounded-full'></div>
+                                </div>
+                            )}
+                            Guardar
+                        </button>
+                    </div>
+                )}
             </div>
         </>
     )

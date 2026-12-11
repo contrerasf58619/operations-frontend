@@ -43,8 +43,13 @@ export const useTeamAttendances = (
         attendanceApi
             .getUsersByLeader(userPayload)
             .then(res => {
-                setUsers(res.data || [])
+                const fetchedUsers = res.data || []
+                setUsers(fetchedUsers)
                 setLoadingPage(false)
+                if (fetchedUsers.length === 0) {
+                    setAttendancesByUser([])
+                    setLoadingUsers(false)
+                }
             })
             .catch(err => {
                 console.error('Error loading users', err)

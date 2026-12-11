@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { getHeaders } from '@/utils'
+import { DocumentItem } from '@/components/shared/interfaces/document.interface'
 import { baseURL } from './baseURL'
 
 const api = process.env.NEXT_PUBLIC_URL_UAD_NEST
@@ -64,6 +65,11 @@ export interface ResponseApi {
     data: EmployeeData
 }
 
+export interface PoliticasResponse {
+    status: number
+    data: DocumentItem[]
+}
+
 export const rrhhApi = {
     getMyData() {
         const route = baseURL(api, `rrhh/empleado/my-data`)
@@ -76,5 +82,12 @@ export const rrhhApi = {
         const route = `${api}rrhh/backoffice-baja/file/get-signed-url`
 
         return axios.get(route, { headers: getHeaders(), params: { s3Key } })
+    },
+
+    getPoliticas() {
+        const route = baseURL(api, `rrhh/politicas`)
+        return axios.get<PoliticasResponse>(route, {
+            headers: getHeaders(),
+        })
     },
 }

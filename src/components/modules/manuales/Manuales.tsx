@@ -1,9 +1,9 @@
 'use client'
 
 import React, { useState } from 'react'
+import { DocumentTable } from '@/components/shared/components/DocumentTable'
+import { PdfViewer } from '@/components/shared/components/PdfViewer'
 import { Manual } from './interfaces/manual.interface'
-import { ManualesTable } from './components/ManualesTable'
-import { PdfViewer } from './components/PdfViewer'
 import { MANUALES_DATA } from './data/manuales.data'
 
 const Manuales: React.FC = () => {
@@ -20,12 +20,22 @@ const Manuales: React.FC = () => {
     return (
         <div className='min-h-screen'>
             <div className='max-w-full mx-auto space-y-6'>
-                {/* Table View */}
-                <ManualesTable data={MANUALES_DATA} onView={handleViewManual} />
+                <DocumentTable
+                    data={MANUALES_DATA}
+                    onView={handleViewManual}
+                    title='Manuales'
+                    subtitle='Consulta y visualiza los manuales de procedimientos operativos'
+                    emptyTitle='No se encontraron manuales'
+                />
             </div>
 
-            {/* Fullscreen PDF Modal */}
-            {selectedManual && <PdfViewer manual={selectedManual} onClose={handleCloseViewer} />}
+            {selectedManual && (
+                <PdfViewer
+                    document={selectedManual}
+                    onClose={handleCloseViewer}
+                    documentLabel='manual'
+                />
+            )}
         </div>
     )
 }
