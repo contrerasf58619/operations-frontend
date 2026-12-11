@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react'
 import { Policy, PolicyVersion } from '@/api/policies.api'
-import { AdminPoliciesTable } from './components/AdminPoliciesTable'
+import { AdminPoliciesTable } from './components/GestionPoliciesTable'
 import { ConfirmDeleteModal } from './components/ConfirmDeleteModal'
 import { PolicyFormModal } from './components/PolicyFormModal'
 import { PolicyPdfModal } from './components/PolicyPdfModal'
@@ -14,7 +14,7 @@ interface PdfPreviewState {
     version: PolicyVersion
 }
 
-const AdminPoliticas: React.FC = () => {
+const GestionPoliticas: React.FC = () => {
     const {
         policies,
         loading,
@@ -140,4 +140,4 @@ const AdminPoliticas: React.FC = () => {
     )
 }
 
-export default AdminPoliticas
+export default GestionPoliticas
