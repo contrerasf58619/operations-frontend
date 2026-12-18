@@ -5,8 +5,8 @@ import { getLocale, getMessages } from 'next-intl/server'
 import { Providers } from '@/app/providers'
 
 export const metadata: Metadata = {
-    title: 'ATS - Allied Global',
-    description: 'ATS Allied Global',
+    title: 'Ops - Allied Global',
+    description: 'Ops Allied Global',
     icons: alliedLogoSVG.src,
 }
 
