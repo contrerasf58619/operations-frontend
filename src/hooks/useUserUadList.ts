@@ -7,7 +7,7 @@ type UadOption = {
     name: string
 }
 
-export function useUserUadList(employeeCode: number, allUads?: boolean) {
+export function useUserUadList(employeeCode: number, mode?: number) {
     const [options, setOptions] = useState<UadOption[]>([])
     const [loading, setLoading] = useState(false)
 
@@ -17,13 +17,13 @@ export function useUserUadList(employeeCode: number, allUads?: boolean) {
         }
         const fetchUads = async () => {
             setLoading(true)
-            const response = await uadApi.getUADByEmployeeCode(Number(employeeCode), allUads)
+            const response = await uadApi.getUADByEmployeeCode(Number(employeeCode), mode)
             setOptions(response.data.data)
             setLoading(false)
         }
 
         fetchUads()
-    }, [employeeCode, allUads])
+    }, [employeeCode, mode])
 
     return { options, loading }
 }

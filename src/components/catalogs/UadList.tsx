@@ -8,12 +8,12 @@ import { useGetEmployeeCode } from '@/hooks'
 interface UadListProps {
     value?: string | number
     onChange?: (value: string) => void
-    allUads?: boolean
+    mode?: number
 }
 
-export function UadList({ value, onChange, allUads }: UadListProps) {
+export function UadList({ value, onChange, mode }: UadListProps) {
     const { employeeCode } = useGetEmployeeCode()
-    const { options, loading } = useUserUadList(Number(employeeCode), allUads)
+    const { options, loading } = useUserUadList(Number(employeeCode), mode)
     const { selectedUad, setSelectedUad } = useUadContext()
 
     const currentValue =

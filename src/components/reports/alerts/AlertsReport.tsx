@@ -58,7 +58,7 @@ const AlertsReport: React.FC = () => {
                         </label>
                         <div className='space-y-4'>
                             <UadList
-                                allUads={true}
+                                mode={1}
                                 value={selectedUad}
                                 onChange={v => setSelectedUad(Number(v))}
                             />
