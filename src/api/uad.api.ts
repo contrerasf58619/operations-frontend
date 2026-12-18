@@ -20,11 +20,11 @@ export const uadApi = {
         }
     },
 
-    async getUADByEmployeeCode(employeeCode: number, allUads = false) {
+    async getUADByEmployeeCode(employeeCode: number, mode: number = 0) {
         try {
             const route = baseURL(api, 'uads/by-id', {
                 employeeId: employeeCode,
-                allUads: allUads ? 'true' : 'false',
+                mode,
             })
             return axios.get(route, {
                 headers: getHeaders(),
