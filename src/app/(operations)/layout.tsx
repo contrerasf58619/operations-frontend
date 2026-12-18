@@ -7,8 +7,8 @@ import { EmployeeProvider } from '@/context/employee/EmployeeContext'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-    title: 'ATS - Allied Global',
-    description: 'ATS Allied Global',
+    title: 'Ops - Allied Global',
+    description: 'Ops Allied Global',
 }
 
 export default function ATSLayout({ children }: { children: React.ReactNode }) {
