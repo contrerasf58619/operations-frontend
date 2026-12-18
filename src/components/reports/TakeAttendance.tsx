@@ -99,7 +99,11 @@ const TakeAttendance: React.FC = () => {
                             </label>
 
                             <div className='space-y-4 mt-2'>
-                                <UadList value={selectedUad} onChange={v => setSelectedUad(v)} mode={2} />
+                                <UadList
+                                    value={selectedUad}
+                                    onChange={v => setSelectedUad(v)}
+                                    mode={2}
+                                />
                             </div>
                         </div>
 
